@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "AidField",
+    "slug": "aidfield-merged",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#E51A24"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "AidField uses the microphone to let you describe emergencies using your voice.",
+        "NSCameraUsageDescription": "AidField uses the camera to analyse injuries and get AI guidance.",
+        "NSPhotoLibraryUsageDescription": "AidField needs photo library access to analyse injury photos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#E51A24"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-sqlite",
+      "expo-speech-recognition",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AidField needs access to your photos to analyse injury images."
+        }
+      ]
+    ]
+  }
+}
