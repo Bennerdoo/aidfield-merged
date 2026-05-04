@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { theme } from '../theme';
 
 import HomeScreen from '../screens/HomeScreen';
@@ -61,6 +62,8 @@ function SettingsStackScreen() {
 }
 
 export default function AppNavigator() {
+  const insets = useSafeAreaInsets();
+  
   return (
     <NavigationContainer>
       <Tab.Navigator
@@ -72,8 +75,8 @@ export default function AppNavigator() {
           tabBarStyle: {
             backgroundColor: theme.colors.surface,
             borderTopColor: theme.colors.border,
-            height: 62,
-            paddingBottom: 8,
+            height: 62 + Math.max(0, insets.bottom),
+            paddingBottom: 8 + Math.max(0, insets.bottom),
             paddingTop: 6,
           },
           tabBarLabelStyle: { fontSize: 11, fontFamily: theme.typography.semiBold },
