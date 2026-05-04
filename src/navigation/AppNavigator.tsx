@@ -23,7 +23,7 @@ const SettingsStack = createStackNavigator();
 
 function HomeStackScreen() {
   return (
-    <HomeStack.Navigator screenOptions={{ headerShown: false }}>
+    <HomeStack.Navigator id="HomeStack" screenOptions={{ headerShown: false }}>
       <HomeStack.Screen name="HomeMain" component={HomeScreen} />
       <HomeStack.Screen name="Category" component={CategoryScreen} />
       <HomeStack.Screen name="Scenario" component={ScenarioScreen} />
@@ -34,7 +34,7 @@ function HomeStackScreen() {
 
 function SearchStackScreen() {
   return (
-    <SearchStack.Navigator screenOptions={{ headerShown: false }}>
+    <SearchStack.Navigator id="SearchStack" screenOptions={{ headerShown: false }}>
       <SearchStack.Screen name="SearchMain" component={SearchScreen} />
       <SearchStack.Screen name="Category" component={CategoryScreen} />
       <SearchStack.Screen name="Scenario" component={ScenarioScreen} />
@@ -44,7 +44,7 @@ function SearchStackScreen() {
 
 function HistoryStackScreen() {
   return (
-    <HistoryStack.Navigator screenOptions={{ headerShown: false }}>
+    <HistoryStack.Navigator id="HistoryStack" screenOptions={{ headerShown: false }}>
       <HistoryStack.Screen name="HistoryMain" component={HistoryScreen} />
       <HistoryStack.Screen name="Scenario" component={ScenarioScreen} />
     </HistoryStack.Navigator>
@@ -53,7 +53,7 @@ function HistoryStackScreen() {
 
 function SettingsStackScreen() {
   return (
-    <SettingsStack.Navigator screenOptions={{ headerShown: false }}>
+    <SettingsStack.Navigator id="SettingsStack" screenOptions={{ headerShown: false }}>
       <SettingsStack.Screen name="SettingsMain" component={SettingsScreen} />
       <SettingsStack.Screen name="Emergency" component={EmergencyScreen} />
     </SettingsStack.Navigator>
@@ -64,6 +64,7 @@ export default function AppNavigator() {
   return (
     <NavigationContainer>
       <Tab.Navigator
+        id="MainTabs"
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveTintColor: theme.colors.primary,

@@ -10,7 +10,7 @@ import { Category, Scenario } from '../types';
 
 type NavProp = StackNavigationProp<any, 'HomeMain'>;
 
-function getIconName(icon: string): keyof typeof import('@expo/vector-icons/build/Icons/Ionicons').default['glyphMap'] {
+function getIconName(icon: string): keyof typeof Ionicons.glyphMap {
   const map: Record<string, string> = {
     heart: 'heart', 'water-outline': 'water-outline', flame: 'flame', 'alert-circle': 'alert-circle',
     bandage: 'bandage', skull: 'skull', bug: 'bug', flash: 'flash', warning: 'warning',
